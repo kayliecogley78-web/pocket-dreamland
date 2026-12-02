@@ -1,0 +1,15 @@
+{
+  "name": "Pocket Dreamland",
+  "description": "Starlight Hearts V4 \u2014 Celestial Edition (shooting star)",
+  "authors": [
+    {
+      "name": "Starlight",
+      "id": "0"
+    }
+  ],
+  "main": "index.js",
+  "vendetta": {
+    "icon": "img_nitro_emojis"
+  },
+  "hash": "6755c2c59e9952133a9de30a26f27fdd9e8d0d032b8a4d5f19d9ea41a77e82ab"
+}
