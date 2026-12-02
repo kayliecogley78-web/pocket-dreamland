@@ -1,0 +1,15 @@
+{
+  "name": "Pocket Dreamland",
+  "description": "Starlight Hearts V4 \u2014 Celestial Edition (tuxedo kitty idle activities)",
+  "authors": [
+    {
+      "name": "Starlight",
+      "id": "0"
+    }
+  ],
+  "main": "index.js",
+  "vendetta": {
+    "icon": "img_nitro_emojis"
+  },
+  "hash": "8169bdc9a0e1ea71f277166bad1aec61ef54e6d46b441b2ebe6e12143d9c1c5a"
+}
