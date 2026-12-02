@@ -1,0 +1,15 @@
+{
+  "name": "Pocket Dreamland",
+  "description": "Starlight Hearts V4 — Celestial Edition (Onyx restoration)",
+  "authors": [
+    {
+      "name": "Starlight",
+      "id": "0"
+    }
+  ],
+  "main": "index.js",
+  "vendetta": {
+    "icon": "img_nitro_emojis"
+  },
+  "hash": "a476eef883051736bfb4116cc84cf4ce55f8684760cff2820b1b9a1c688a7b46"
+}
