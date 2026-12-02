@@ -1,6 +1,6 @@
 {
   "name": "Pocket Dreamland",
-  "description": "Stage 3: Plugin execution test",
+  "description": "Starlight Hearts V4 — Celestial Edition (mobile overlay)",
   "authors": [
     {
       "name": "Starlight",
@@ -11,5 +11,5 @@
   "vendetta": {
     "icon": "img_nitro_emojis"
   },
-  "hash": "95682fc3bf9fff2062541682ad91110f8e7924400fe185255f5cb3da2e33e1e7"
+  "hash": "4230f2d8d8228fb66236e15c1e9c6864f7608d5ceab6a566095d212919366c85"
 }
