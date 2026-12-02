@@ -222,6 +222,139 @@
     }, trail);
   }
 
+  const touchListeners = new Set();
+  let burstId = 0;
+
+  function emitHeartburst(event) {
+    const e = event.nativeEvent;
+    if (!e) return;
+
+    const x = e.pageX;
+    const y = e.pageY;
+
+    if (!Number.isFinite(x) ||
+        !Number.isFinite(y)) return;
+
+    touchListeners.forEach(fn => fn({
+      id: ++burstId,
+      x,
+      y
+    }));
+  }
+
+  function Heartburst({ burst, onDone }) {
+    const motion = React.useRef(
+      new RN.Animated.Value(0)
+    ).current;
+
+    React.useEffect(() => {
+      const animation = RN.Animated.timing(motion, {
+        toValue: 1,
+        duration: 850,
+        easing: RN.Easing.out(RN.Easing.quad),
+        useNativeDriver: true,
+        isInteraction: false
+      });
+
+      animation.start(({ finished }) => {
+        if (finished) onDone(burst.id);
+      });
+
+      return () => animation.stop();
+    }, []);
+
+    const hearts = [];
+
+    for (let i = 0; i < 8; i++) {
+      const angle = i * Math.PI / 4;
+      const distance = 35 + (i % 3) * 12;
+
+      hearts.push(h(RN.Animated.Text, {
+        key: i,
+        style: {
+          position: "absolute",
+          left: burst.x - 10,
+          top: burst.y - 15,
+          color: "#FFFFFF",
+          fontSize: 15 + (i % 3) * 3,
+          textShadowColor: "#FFFFFF",
+          textShadowOffset: {
+            width: 0,
+            height: 0
+          },
+          textShadowRadius: 9,
+          opacity: motion.interpolate({
+            inputRange: [0, 0.2, 1],
+            outputRange: [0.9, 1, 0]
+          }),
+          transform: [
+            {
+              translateX: motion.interpolate({
+                inputRange: [0, 1],
+                outputRange: [
+                  0,
+                  Math.cos(angle) * distance
+                ]
+              })
+            },
+            {
+              translateY: motion.interpolate({
+                inputRange: [0, 1],
+                outputRange: [
+                  0,
+                  Math.sin(angle) * distance
+                ]
+              })
+            },
+            {
+              scale: motion.interpolate({
+                inputRange: [0, 0.3, 1],
+                outputRange: [0.5, 1.2, 0.3]
+              })
+            }
+          ]
+        }
+      }, "\u2661"));
+    }
+
+    return h(React.Fragment, null, hearts);
+  }
+
+  function HeartburstLayer() {
+    const [bursts, setBursts] =
+      React.useState([]);
+
+    React.useEffect(() => {
+      const receive = burst => {
+        setBursts(old =>
+          [...old.slice(-4), burst]
+        );
+      };
+
+      touchListeners.add(receive);
+
+      return () =>
+        touchListeners.delete(receive);
+    }, []);
+
+    function remove(id) {
+      setBursts(old =>
+        old.filter(b => b.id !== id)
+      );
+    }
+
+    return h(RN.View, {
+      pointerEvents: "none",
+      style: RN.StyleSheet.absoluteFillObject
+    }, bursts.map(burst =>
+      h(Heartburst, {
+        key: burst.id,
+        burst,
+        onDone: remove
+      })
+    ));
+  }
+
   function DreamlandOverlay() {
     const [visible, setVisible] =
       React.useState(active);
@@ -284,7 +417,7 @@
         zIndex: 99999,
         elevation: 99
       }
-    }, decorations);
+    }, decorations, h(HeartburstLayer));
   }
 
   return {
@@ -309,7 +442,7 @@
           root,
           (_, result) => {
             return h(RN.View, {
-              style: { flex: 1 }
+              style: { flex: 1 }, onTouchStart: emitHeartburst
             },
               result,
               h(DreamlandOverlay)
@@ -318,7 +451,7 @@
         );
 
         vendetta.ui.toasts.showToast(
-          "Pocket Dreamland V1.2 loaded! \u2661"
+          "Pocket Dreamland V1.3 loaded! \u2661"
         );
       } catch (error) {
         active = false;
