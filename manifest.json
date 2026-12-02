@@ -1,0 +1,15 @@
+{
+  "name": "Pocket Dreamland",
+  "description": "Starlight Hearts V4 \u2014 Celestial Edition (Neko layout movement)",
+  "authors": [
+    {
+      "name": "Starlight",
+      "id": "0"
+    }
+  ],
+  "main": "index.js",
+  "vendetta": {
+    "icon": "img_nitro_emojis"
+  },
+  "hash": "6fecd59d5e9f711f9d30222da498e5f4520eba404355523c747ad0710c135de1"
+}
