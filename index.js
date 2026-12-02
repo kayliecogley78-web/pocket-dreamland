@@ -1,0 +1,1 @@
+({onLoad:function(){vendetta.logger.log("Pocket Dreamland loaded!");vendetta.ui.toasts.showToast("Pocket Dreamland loaded! ♡");},onUnload:function(){vendetta.logger.log("Pocket Dreamland unloaded");}})
