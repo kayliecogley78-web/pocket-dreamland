@@ -1,9 +1,6 @@
-(() => {
-  const plugin = {
-    onLoad() {
-      vendetta.ui.toasts.showToast("Pocket Dreamland loaded!");
-    },
-    onUnload() {}
-  };
-  return { ...plugin, default: plugin };
-})()
+(function (exports, ui) {
+  "use strict";
+  ui.toasts.showToast("Pocket Dreamland loaded!");
+  exports.onUnload = function () {};
+  return exports;
+})({}, vendetta.ui);
