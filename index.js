@@ -1,14 +1,9 @@
-
-({
-  onLoad() {
-    vendetta.ui.toasts.showToast(
-      "Pocket Dreamland is working!"
-    );
-  },
-
-  onUnload() {
-    vendetta.ui.toasts.showToast(
-      "Pocket Dreamland disabled"
-    );
-  }
-})
+(() => {
+  const plugin = {
+    onLoad() {
+      vendetta.ui.toasts.showToast("Pocket Dreamland loaded!");
+    },
+    onUnload() {}
+  };
+  return { ...plugin, default: plugin };
+})()
