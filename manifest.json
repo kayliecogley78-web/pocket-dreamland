@@ -1,12 +1,12 @@
 {
-    "name":  "Pocket Dreamland",
-    "description":  "Stage 1: plugin loading test",
-    "authors":  [
-                    {
-                        "name":  "Starlight",
-                        "id":  "0"
-                    }
-                ],
-    "main":  "index.js",
-    "hash": "e252e04e1c4ca5b37d213f203b7fad1cee9a77b9"
+  "name": "Pocket Dreamland",
+  "description": "Stage 2: Plugin loading test",
+  "authors": [
+    {
+      "name": "Starlight",
+      "id": "0"
+    }
+  ],
+  "main": "index.js",
+  "hash": "0ccb27bed86a70819d9f122f6e02a5ae2d699a642e543191fb6c07ae0ea4ca12"
 }
